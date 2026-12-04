@@ -1,4 +1,4 @@
-[← State Space Modül Özetine Dön](../../src/state_space/README.md)
+[← Durum Uzayı Dökümanına Dön](../../src/state_space/README.md)
 
 # Erişilebilir Durum Uzayı ($\Omega$) ve Sistem Yörüngesi ($X_T$)
 
@@ -500,3 +500,5 @@ Ortaya çıkan yapılar, sonraki analiz aşamasına iki temel girdi sağlar:
 Böylece sonraki aşamada durumların kalıcılığı, tekrarlanma sıklığı, geçiş örüntüleri, tutarlılığı ve artık düzensizliği incelenebilir.
 
 **Önemli sınır:** Bu aşama sistemin kararlı, tutarlı veya düzenli olduğunu tek başına belirlemez. Yalnızca bu özelliklerin hesaplanabilmesi için gerekli ayrık durum uzayını ve sistem yörüngesini oluşturur.
+
+[← Durum Uzayı Dökümanına Dön](../../src/state_space/README.md)

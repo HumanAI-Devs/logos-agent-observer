@@ -1,4 +1,4 @@
-[← State Space Modül Özetine Dön](../../src/state_space/README.md)
+[← Durum Uzayı Dökümanına Dön](../../src/state_space/README.md)
 
 # Bileşik Durum Mesafesi ($D$) ve Çözünürlük ($\epsilon$)
 
@@ -71,4 +71,4 @@ Bileşik mesafe ($D$) ve ölçüm çözünürlüğü ($\epsilon$) birlikte kulla
 - **Sahte Uzlaşı (_False Consensus_):** Ardışık iki ajan birbirinin hatalı varsayımını onayladığı için $D(x_t, x_{t+1}) \ll \epsilon$ olur (sistem aynı hücreye kilitlenir), ancak bulundukları ortak nokta başlangıç hedefinden $D(x_0, x_t) \ge \epsilon$ kadar uzaktadır.
 - **Bağlam Kaybı (_Handoff Context Loss_):** $d_{\cos}$ düşük kalsa dahi $d_{\text{set}}$ bileşenindeki ani sıçrama nedeniyle tek adımda $D(x_{t-1}, x_t) \ge \epsilon$ koşulu tetiklenir.
 
-[← State Space Dön](../../src/state_space/README.md)
+[← Durum Uzayı Dökümanına Dön](../../src/state_space/README.md)

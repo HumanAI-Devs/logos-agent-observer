@@ -1,4 +1,4 @@
-[← State Space Dön](../../src/state_space/README.md)
+[← Durum Uzayı Dökümanına Dön](../../src/state_space/README.md)
 
 # Birim Normalize Vektör (Unit Normalized)
 
@@ -145,3 +145,5 @@ Bu yaklaşımın State Space modülümüzde iki önemli avantajı vardır:
   $$
 
   Bu sayede iki embedding arasındaki anlamsal yakınlığı hesaplamak için doğrudan skaler çarpım kullanılabilir.
+
+[← Durum Uzayı Dökümanına Dön](../../src/state_space/README.md)

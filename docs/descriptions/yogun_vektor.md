@@ -1,4 +1,4 @@
-[← State Space Modül Özetine Dön](../../src/state_space/README.md)
+[← Durum Uzayı Dökümanına Dön](../../src/state_space/README.md)
 
 # Yoğun Vektör (_Dense Vector_)
 
@@ -167,3 +167,5 @@ Bu nedenle projemizde yoğun vektörü tek başına kullanmak yerine yanına **A
 - **Ayrık Kısıt Kümesi ($S_t$):** Mesajdaki açık kuralların ve kısıtların takibini sağlar.
 
 İki bileşen birlikte kullanılarak hem anlamsal bağlamın hem de açık kısıtların sistem içerisinde korunması hedeflenir.
+
+[← Durum Uzayı Dökümanına Dön](../../src/state_space/README.md)

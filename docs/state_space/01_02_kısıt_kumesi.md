@@ -1,4 +1,4 @@
-[← Durum Uzayı Metnine Dön](../../src/state_space/README.md)
+[← Durum Uzayı Dökümanına Dön](../../src/state_space/README.md)
 
 # Ayrık Kısıt Kümesi ($S_t$)
 
@@ -6,7 +6,7 @@
 
 **Ayrık Kısıt Kümesi** ($S_t$), bir **devir** (_handoff_) adımında ajanlar arasında iletilen ham metin veya JSON mesajının ($m_t$) içindeki açık kuralları, sayısal sınırları ve negatif yasakları temsil eden sonlu matematiksel kümedir.
 
-[Anlam Vektörü](01_02_anlam_vektoru.md) ($\mathbf{v}_t$) mesajın genel konusuna geniş açıdan bakarken, $S_t$ aynı mesaja mikroskop merceğiyle bakarak tek bir kritik kuralın bile sessizce silinmesini veya değiştirilmesini yakalar.
+[Anlam Vektörü](01_01_anlam_vektoru.md) ($\mathbf{v}_t$) mesajın genel konusuna geniş açıdan bakarken, $S_t$ aynı mesaja mikroskop merceğiyle bakarak tek bir kritik kuralın bile sessizce silinmesini veya değiştirilmesini yakalar.
 
 ## 2. Matematiksel Tanımı
 
@@ -104,4 +104,4 @@ $$
 
 Bu nedenle `MultiAgent-Logos` projesinde **Ayrık Kısıt Kümesi** ($S_t$), **Anlam Vektörü** ($\mathbf{v}_t$) ile birlikte değerlendirilir. İki bileşenin ürettiği mesafeler **Bileşik Durum Mesafesi (**$D$**)** denkleminde birleştirilerek hem makro konu bütünlüğü hem de mikro kısıt korunumu aynı anda izlenir.
 
-[← Durum Uzayı Metnine Dön](../../src/state_space/README.md)
+[← Durum Uzayı Dökümanına Dön](../../src/state_space/README.md)

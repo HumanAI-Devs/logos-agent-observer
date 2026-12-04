@@ -1,4 +1,4 @@
-[← State Space Modül Özetine Dön](../../src/state_space/README.md)
+[← Durum Uzayı Dökümanına Dön](../../src/state_space/README.md)
 
 # Anlam Vektörü ($\mathbf{v}_t$)
 
@@ -119,3 +119,5 @@ Anlam Vektörü, mesajların genel anlamsal içeriğini temsil etmekte kullanı�
 Bu nedenle Anlam Vektörü, mesajın genel anlamını temsil ederken açık ve kesin kısıtları tek başına yönetmek için kullanılmamalıdır.
 
 `MultiAgent-Logos` projesinde bu eksikliği gidermek için **Anlam Vektörü** ($\mathbf{v}_t$), **[Kısıt Kümesi](01_02_kısıt_kumesi)** ($S_t$) ile birlikte değerlendirilir. Böylece anlamsal benzerlik korunurken sayısal sınırlar, yasaklar ve diğer açık koşullar da ayrı olarak takip edilebilir.
+
+[← Durum Uzayı Dökümanına Dön](../../src/state_space/README.md)
