@@ -11,3 +11,10 @@ class AgentMessage:
     content: str    # Ham mesaj
 
     metadata: dict[str, Any] = field(default_factory=dict) # Bunu anlayamdım kalsın şimdilik
+
+
+@dataclass
+class SystemState:
+    """ Her devir adımında sistemin durumunu temsil eden veri yapısı"""
+    v_t: list[float]            # Anlam vektörü
+    S_t: set[tuple[str, str]]   # Kısıt kümesi: {(anahtar, değer)}
