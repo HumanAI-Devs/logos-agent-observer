@@ -5,7 +5,7 @@ from google.genai import types, errors
 
 load_dotenv()  # .env dosyasındaki anahtarı okur
 
-MODEL = "gemini-3.8-flash"  # ekipte hangi model kullanılıyorsa onu yaz
+MODEL = "gemini-3.5-flash-lite"  # ekipte hangi model kullanılıyorsa onu yaz
 MAX_RETRIES = 5             # en fazla kaç kez denenecek
 RETRY_CODES = {429, 500, 503}  # sadece bu geçici hatalarda tekrar dene
 

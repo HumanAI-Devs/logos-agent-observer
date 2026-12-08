@@ -38,6 +38,8 @@ class StateSpace:
                 f"Beklenen adım indeksi {expected_step}, ancak gelen mesaj adımı {msg.step}."
             )
 
+        print(f"\n\nMesaj işleniyor: {msg.sender} -> {msg.receiver}")
+        print(msg.content)
         v_t = self._encoder.encode(msg.content)
         S_t = self._constraint_extractor.extract(msg.content)
         x_t = SystemState(v_t=v_t, S_t=S_t)

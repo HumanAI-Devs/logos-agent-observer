@@ -1,10 +1,12 @@
 from src.orchestrator.gemini_client import ask_gemini, MODEL
 from src.orchestrator.agents import PLANNER_PROMPT, CODER_PROMPT, TESTER_PROMPT
 from src.state_space.schemas import AgentMessage
+from src.state_space.state_space import StateSpace
 
 MAX_REVISIONS = 3  # tester en fazla kaç kez reddedebilir
 
 message_log: list[AgentMessage] = []  # logos'a iletilen bütün mesajlar burada birikir
+state_space = StateSpace(epsilon=0.25, alpha=0.5)  # Logos 1. katman gözlemcisi
 
 
 def send_to_logos(step: int, sender: str, receiver: str, content: str, revision: int = 0):
@@ -16,11 +18,19 @@ def send_to_logos(step: int, sender: str, receiver: str, content: str, revision:
         metadata={"model": MODEL, "revision": revision},  # deney bilgileri
     )
     message_log.append(message)
-    # TODO: 1. katmanın giriş fonksiyonu yazılınca burada onu çağıracağız
-    print(f"[LOGOS] step={step} | {sender} -> {receiver} | {len(content)} karakter")
+
+    # Logos 1. katman girişi: mesajı anlık olarak durum uzayına işle
+    state_label, state = state_space.handle_new_step(message)
+    print(
+        f"[LOGOS] step={step} | {sender} -> {receiver} | "
+        f"state_id={state_label} | S_t={sorted(state.S_t)}"
+    )
 
 
 def run(user_request: str):
+    message_log.clear()
+    state_space.reset()
+
     step = 0
     send_to_logos(step, "user", "planner", user_request)
 
@@ -48,9 +58,3 @@ def run(user_request: str):
 
     print("Revizyon sınırına ulaşıldı, onay alınamadı.")
     return None
-
-
-if __name__ == "__main__":
-    final_code = run("Write a quicksort in Python without using any external libraries.")
-    print(final_code)
-    print(f"Logos'a iletilen mesaj sayısı: {len(message_log)}")

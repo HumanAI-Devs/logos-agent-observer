@@ -48,7 +48,7 @@ class ConstraintExtractor:
 
     def __init__(
         self,
-        model_name: str = "gemini-2.5-flash",
+        model_name: str = "gemini-3.5-flash-lite",
         max_retries: int = 4,
         initial_backoff: float = 2.0,
     ) -> None:
