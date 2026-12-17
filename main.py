@@ -1,6 +1,7 @@
 from src.orchestrator.orchestrator import run as run_orchestrator
 from src.state_space.schemas import AgentMessage
 from src.state_space.state_space import StateSpace
+from src.patterns.patterns import find_pattern
 
 
 def main() -> None:
@@ -33,6 +34,12 @@ def main() -> None:
     print(f"Farklı durum sayısı (|Ω_obs|): {len(observer.obs_state_space)}")
     print(f"Sistem Yörüngesi (X_T): {trajectory_labels}")
     print(f"Onay durumu: {'Başarılı' if final_code else 'Onay alınamadı'}")
+    print("\n=== Örüntüler (2.2) ===")
+    first_state = observer.trajectory[0][1]
+    for constraint in sorted(first_state.S_t):
+        steps = find_pattern(observer.trajectory, constraint)
+        print(f"{constraint} -> adımlar: {steps}")
+    
 
 
 if __name__ == "__main__":
