@@ -2,6 +2,7 @@ from src.orchestrator.orchestrator import run as run_orchestrator
 from src.state_space.schemas import AgentMessage
 from src.state_space.state_space import StateSpace
 from src.patterns.patterns import find_pattern
+from src.patterns.order import find_appearances, persistence, recurrence
 
 
 def main() -> None:
@@ -34,11 +35,20 @@ def main() -> None:
     print(f"Farklı durum sayısı (|Ω_obs|): {len(observer.obs_state_space)}")
     print(f"Sistem Yörüngesi (X_T): {trajectory_labels}")
     print(f"Onay durumu: {'Başarılı' if final_code else 'Onay alınamadı'}")
-    print("\n=== Örüntüler (2.2) ===")
+    print("\n=== Örüntüler (2.2) ve Düzen (2.3) ===")
     first_state = observer.trajectory[0][1]
+    total_steps = len(observer.trajectory)
+
+    patterns = {}
     for constraint in sorted(first_state.S_t):
-        steps = find_pattern(observer.trajectory, constraint)
-        print(f"{constraint} -> adımlar: {steps}")
+        patterns[constraint] = find_pattern(observer.trajectory, constraint)
+
+    n_max = max((len(find_appearances(steps)) for steps in patterns.values()), default=1)
+
+    for constraint, steps in patterns.items():
+        p = persistence(steps, total_steps)
+        r = recurrence(steps, n_max)
+        print(f"{constraint} -> adımlar: {steps} | P={p:.2f} | R={r:.2f}")
     
 
 
