@@ -2,7 +2,8 @@ from src.orchestrator.orchestrator import run as run_orchestrator
 from src.state_space.schemas import AgentMessage
 from src.state_space.state_space import StateSpace
 from src.patterns.patterns import find_pattern
-from src.patterns.order import find_appearances, persistence, recurrence
+from src.patterns.order import coherence, find_appearances, logos_order, ordered_patterns, ordered_state_space, persistence, recurrence
+import numpy as np
 
 
 def main() -> None:
@@ -35,6 +36,7 @@ def main() -> None:
     print(f"Farklı durum sayısı (|Ω_obs|): {len(observer.obs_state_space)}")
     print(f"Sistem Yörüngesi (X_T): {trajectory_labels}")
     print(f"Onay durumu: {'Başarılı' if final_code else 'Onay alınamadı'}")
+
     print("\n=== Örüntüler (2.2) ve Düzen (2.3) ===")
     first_state = observer.trajectory[0][1]
     total_steps = len(observer.trajectory)
@@ -45,11 +47,28 @@ def main() -> None:
 
     n_max = max((len(find_appearances(steps)) for steps in patterns.values()), default=1)
 
+    scores = {}
     for constraint, steps in patterns.items():
         p = persistence(steps, total_steps)
         r = recurrence(steps, n_max)
-        print(f"{constraint} -> adımlar: {steps} | P={p:.2f} | R={r:.2f}")
-    
+
+        descriptors = []
+        for appearance in find_appearances(steps):
+            vectors = [observer.trajectory[step][1].v_t for step in appearance]
+            descriptors.append(np.mean(vectors, axis=0))
+        c = coherence(descriptors, sigma0=0.5)
+        l = logos_order(p, r, c)
+
+        c_text = f"{c:.2f}" if c is not None else "belirsiz"
+        l_text = f"{l:.2f}" if l is not None else "hesaplanmadı"
+        scores[constraint] = l
+        print(f"{constraint} -> adımlar: {steps} | P={p:.2f} | R={r:.2f} | C={c_text} | L={l_text}")
+
+    threshold = 0.5
+    ordered = ordered_patterns(scores, threshold)
+    print(f"\nEşik (λ0): {threshold}")
+    print(f"Düzenli örüntüler: {ordered}")
+    print(f"Düzenli adımlar (Ω_O): {sorted(ordered_state_space(patterns, ordered))}")
 
 
 if __name__ == "__main__":
